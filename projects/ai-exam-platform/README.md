@@ -17,39 +17,12 @@ I independently designed and developed the application. Its backend was organize
 
 The project explored how asynchronous processing, document extraction, and a locally hosted language model could be combined in an examination workflow.
 
-## Architecture at a glance
+## Architecture Test
 
 ```mermaid
-flowchart TD
-    FE[Frontend]
-    AUTH[Authentication service]
-    USERS[User management service]
-    EXAM[Examination service]
-    OCR[OCR module within examination service]
-    AI[AI service]
-    MQ[(RabbitMQ)]
-    DB[(Centralized PostgreSQL)]
-    OLLAMA[Ollama / Qwen model]
-
-    FE -->|REST API| AUTH
-    FE -->|REST API| USERS
-    FE -->|REST API| EXAM
-
-    EXAM --> OCR
-    OCR -->|Extracted PDF text| OLLAMA
-    OLLAMA -->|Cleaned and reformulated text| EXAM
-
-    EXAM -->|Question and answer data| DB
-    AUTH -->|Backend access| DB
-    USERS -->|Backend access| DB
-
-    FE -->|Submit examination| EXAM
-    EXAM -->|Queue evaluation/feedback task| MQ
-    MQ -->|Consume queued task| AI
-    AI -->|Request generated comments| OLLAMA
-    AI -->|Feedback/result event| EXAM
-    EXAM -->|WebSocket result delivery| FE
-    EXAM -->|Answer comparison| DB
+graph TD
+    A --> B
+    B --> C
 ```
 
 The diagram represents the logical architecture as implemented and described for the project. It does not imply that every service had a separate database or that Ollama itself consumed RabbitMQ messages. The AI service consumed queued work and interacted with Ollama.
